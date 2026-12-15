@@ -9,6 +9,8 @@
   "/__jpegs/a-genius.jpg",
   "/a-master-of-deception/",
   "/__jpegs/a-master-of-deception.jpg",
+  "/a-musketeer/",
+  "/__jpegs/a-musketeer.jpg",
   "/a-pushover/",
   "/__jpegs/a-pushover.jpg",
   "/agreeable/",

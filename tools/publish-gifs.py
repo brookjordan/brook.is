@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build pages for new GIFs and refresh the index, without a full `npm run build`.
 
-usage: tools/publish-gifs.py [SLUG ...] [--jobs N]
+usage: tools/publish-gifs.py [SLUG ...] [--jobs N]   (no slugs: every src/__gifs GIF git does not track yet)
 
-For each slug (default: every src/__gifs/<slug>.gif), copies the GIF into build/__gifs and runs
+For each slug, copies the GIF into build/__gifs and runs
 build-page.js, retrying once when build/<slug>/index.html comes out missing (a known race).
 Then rebuilds build/index.html and build/pwa/cache-details.js from the GIFs already committed
 plus the slugs given, so a half-finished batch in src/__gifs never reaches the index.
@@ -36,7 +36,9 @@ def main():
     ap.add_argument("slugs", nargs="*")
     ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
-    slugs = a.slugs or sorted(p.stem for p in SRC.glob("*.gif") if slug_ok(p.stem))
+    untracked = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "src/__gifs"], cwd=ROOT,
+                               capture_output=True, text=True).stdout.split()
+    slugs = a.slugs or sorted(pathlib.Path(p).stem for p in untracked if p.endswith(".gif") and slug_ok(pathlib.Path(p).stem))
     missing = [s for s in slugs if not (SRC / f"{s}.gif").exists()]
     if missing:
         sys.exit(f"no src/__gifs GIF for: {missing}")

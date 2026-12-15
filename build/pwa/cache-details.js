@@ -231,6 +231,8 @@
   "/__jpegs/unconvinced.jpg",
   "/uncool/",
   "/__jpegs/uncool.jpg",
+  "/understanding/",
+  "/__jpegs/understanding.jpg",
   "/unimpressed/",
   "/__jpegs/unimpressed.jpg",
   "/unsure/",

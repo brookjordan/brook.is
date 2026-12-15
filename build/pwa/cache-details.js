@@ -5,6 +5,8 @@
   "/index.html",
   "/favicon.ico",
   "/offline.html",
+  "/a-cowboy/",
+  "/__jpegs/a-cowboy.jpg",
   "/a-genius/",
   "/__jpegs/a-genius.jpg",
   "/a-master-of-deception/",

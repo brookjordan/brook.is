@@ -44,7 +44,7 @@ async function cacheFetchRequest(request, cache, { clientId } = {}) {
         clients.get(clientId),
         cache
           .match(request)
-          .then((cacheStream) => getStreamData(cacheStream.body)),
+          .then((cacheStream) => cacheStream && getStreamData(cacheStream.body)),
         getStreamData(response.clone().body),
       ]).then(([client, cacheData, responseData]) => {
         if (!cacheData || !responseData) {

@@ -221,6 +221,8 @@
   "/__jpegs/thinking.jpg",
   "/thirsty/",
   "/__jpegs/thirsty.jpg",
+  "/tired/",
+  "/__jpegs/tired.jpg",
   "/totally-in-control/",
   "/__jpegs/totally-in-control.jpg",
   "/totes-fine/",
